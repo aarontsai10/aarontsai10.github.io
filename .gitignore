@@ -1,0 +1,4 @@
+# Private notes and local settings: never publish these
+CLAUDE.md
+.claude/
+.DS_Store
