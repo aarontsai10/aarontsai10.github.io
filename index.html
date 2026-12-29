@@ -26,7 +26,7 @@ button{font-family:inherit;font-size:16px;letter-spacing:inherit;line-height:1.2
 .sm{position:relative;min-height:28px;padding:0 6px 0 11px;font-size:17px}.sm::after{content:"";position:absolute;inset:-8px 0}
 button:disabled{opacity:.4;cursor:default}.sm[aria-expanded=true]{background:var(--hot)}
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-.sm,.tb{white-space:nowrap}.note{font-size:14px;color:var(--soft)}
+.sm,.tb{white-space:nowrap}.sm i,.tb svg{flex:none}#t-work{justify-content:flex-start}.note{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="shell">
 <style>
@@ -459,7 +459,7 @@ function draw(){
 
 for(const [b,p] of [['t-info','info'],['t-con','say']])$(b).onclick=()=>{side=p==='say'&&side==='say'?'info':p;panes();fitSide()};
 const still2=matchMedia('(prefers-reduced-motion:reduce)');
-for(const b of [$('t-info'),$('t-con'),...Object.values(kt),$('t-exp')]){const n=b.firstChild,w=n.textContent;b.setAttribute('aria-label',w.trim());let tm;b.onpointerenter=e=>{if(e.pointerType!=='mouse'||still2.matches)return;clearInterval(tm);b.style.width=b.getBoundingClientRect().width+'px';let k=0;tm=setInterval(()=>{k+=.5;n.textContent=[...w].map((c,i)=>i<k||c===' '?c:'aeorstn3#9'[Math.random()*10|0]).join('');if(k>=w.length){clearInterval(tm);n.textContent=w;b.style.width=''}},35)}}
+for(const b of [$('t-info'),$('t-con'),$('t-work'),...Object.values(kt),$('t-exp')]){const n=[...b.childNodes].find(x=>x.nodeType===3&&x.data.trim()),w=n.textContent;b.setAttribute('aria-label',w.trim());let tm;b.onpointerenter=e=>{if(e.pointerType!=='mouse'||still2.matches)return;clearInterval(tm);b.style.width=b.getBoundingClientRect().width+'px';let k=0;tm=setInterval(()=>{k+=.5;n.textContent=[...w].map((c,i)=>i<k||c===' '?c:'aeorstn3#9'[Math.random()*10|0]).join('');if(k>=w.length){clearInterval(tm);n.textContent=w;b.style.width=''}},35)}}
 const seen=new IntersectionObserver(L=>{for(const {target:v,isIntersecting:on} of L){if(on&&!still2.matches&&!box.open){v.muted=true;v.play().catch(()=>{})}else v.pause()}},{rootMargin:'80px'}),roll=()=>{seen.disconnect();$('wall').querySelectorAll('video.f[data-l]').forEach(v=>seen.observe(v))};
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString('en-GB');tick();setInterval(tick,1000);
 const choose=k=>{pick=k;if(tab)show(false);else wall();$('scroll').scrollTop=0};
